@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D), typeof(SpriteRenderer))]
@@ -23,6 +24,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float coyoteTime = 0.1f;
     [SerializeField] private float jumpBufferTime = 0.1f;
 
+    [Header("Knockback")]
+    [SerializeField] private float knockbackDuration = 0.15f;
+
     public PlayerControls Controls => _controls;
 
     private float _facingDirection = 1f;
@@ -33,6 +37,9 @@ public class PlayerMovement : MonoBehaviour
     private bool _grounded;
     private float _coyoteTimer;
     private float _jumpBufferTimer;
+
+    private bool _isKnockedBack;
+    private float _knockbackTimer;
 
     private void Awake()
     {
@@ -70,6 +77,16 @@ public class PlayerMovement : MonoBehaviour
         {
             _coyoteTimer -= Time.deltaTime;
         }
+
+        if (_isKnockedBack)
+        {
+            _knockbackTimer -= Time.deltaTime;
+
+            if (_knockbackTimer <= 0f)
+            {
+                _isKnockedBack = false;
+            }
+        }
     }
 
     private void GetInput()
@@ -101,6 +118,12 @@ public class PlayerMovement : MonoBehaviour
         if (_grounded)
         {
             _coyoteTimer = coyoteTime;
+        }
+
+        if (_isKnockedBack)
+        {
+            _rb.linearVelocity = _velocity;
+            return;
         }
 
         HandleMovement();
@@ -173,6 +196,17 @@ public class PlayerMovement : MonoBehaviour
         {
             _velocity.y = Mathf.MoveTowards(_velocity.y, -maxFallSpeed, fallAcceleration * Time.fixedDeltaTime);
         }
+    }
+
+    public void ApplyKnockback(Vector2 direction, float force)
+    {
+        _isKnockedBack = true;
+        _knockbackTimer = knockbackDuration;
+
+        _velocity = direction.normalized * force;
+        _rb.linearVelocity = _velocity;
+
+        _jumpBufferTimer = 0f;
     }
 
     public float GetFacingDirection()

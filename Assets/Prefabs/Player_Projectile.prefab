@@ -172,3 +172,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectile
   lifetime: 1
   damage: 1
+  impactEffect: {fileID: 7188407653535965604, guid: aa9dec2f0353c6448b7fa011e916ec60, type: 3}

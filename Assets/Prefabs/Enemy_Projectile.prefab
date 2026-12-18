@@ -172,3 +172,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   lifetime: 5
   damage: 1
+  impactEffect: {fileID: 7722828872094958017, guid: dc6084cb6787dff4aa6d4c06cf11eb9b, type: 3}

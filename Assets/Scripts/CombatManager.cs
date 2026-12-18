@@ -8,7 +8,7 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerCombat playerCombat;
 
-    [Header("Outcome Panels (Under Main Canvas)")]
+    [Header("Outcome Panels")]
     [SerializeField] private GameObject victoryPanel;
     [SerializeField] private GameObject defeatPanel;
 
