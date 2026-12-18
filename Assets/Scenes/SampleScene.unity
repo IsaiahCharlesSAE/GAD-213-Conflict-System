@@ -173,6 +173,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TurretHealth
   maxHealth: 3
   currentHealth: 0
+  flashDuration: 0.15
+  flashInterval: 0.05
+  damageColour: {r: 1, g: 0, b: 0, a: 1}
+  destructionEffect: {fileID: 2525954704913046901, guid: a13b1741043179140a951e13e40e4c0e, type: 3}
 --- !u!61 &121295886
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2842,6 +2846,7 @@ MonoBehaviour:
   groundingForce: 2
   coyoteTime: 0.1
   jumpBufferTime: 0.1
+  knockbackDuration: 0.15
 --- !u!61 &1936783655
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3027,6 +3032,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 3
   currentHealth: 0
+  invulnerabilityDuration: 1
+  knockbackForce: 5
+  flashDuration: 0.6
+  flashInterval: 0.08
   healthText: {fileID: 784121933}
 --- !u!1 &2003241109
 GameObject:
@@ -3420,6 +3429,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TurretHealth
   maxHealth: 3
   currentHealth: 0
+  flashDuration: 0.15
+  flashInterval: 0.05
+  damageColour: {r: 1, g: 0, b: 0, a: 1}
+  destructionEffect: {fileID: 2525954704913046901, guid: a13b1741043179140a951e13e40e4c0e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
