@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 
@@ -9,18 +8,15 @@ public class PauseMenu : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private GameObject pausePanel;
-    [SerializeField] private GameObject continueButton;
-    
-    [SerializeField] private PlayerMovement playerMovement;
-    
-    [SerializeField] private SettingsMenu settingsMenu;
-    
+    [SerializeField] private GameObject resumeButton;
     [SerializeField] private GameObject hudPanel;
 
-    private bool isPaused = false;
-    
-    private PlayerControls _controls;
+    [Header("Gameplay")]
+    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private PlayerCombat playerCombat;
 
+    private bool _isPaused = false;
+    private PlayerControls _controls;
 
     private void Awake()
     {
@@ -35,7 +31,7 @@ public class PauseMenu : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    
+
     private void OnEnable()
     {
         _controls.Gameplay.Pause.Enable();
@@ -51,18 +47,19 @@ public class PauseMenu : MonoBehaviour
         _controls?.Dispose();
     }
 
-
     private void Start()
     {
-        pausePanel.SetActive(false);
+        if (pausePanel != null)
+        {
+            pausePanel.SetActive(false);
+        }
     }
-
 
     private void Update()
     {
         if (_controls.Gameplay.Pause.WasPressedThisFrame())
         {
-            if (isPaused)
+            if (_isPaused)
             {
                 ContinueGame();
             }
@@ -73,66 +70,75 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    public void ApplyBindingOverridesFromJson(string json)
-    {
-        _controls.asset.RemoveAllBindingOverrides();
-
-        if (!string.IsNullOrEmpty(json))
-        {
-            _controls.asset.LoadBindingOverridesFromJson(json);
-        }
-    }
-    
-    public void ResetBindingOverrides()
-    {
-        _controls.asset.RemoveAllBindingOverrides();
-    }
-
     public void PauseGame()
     {
-        isPaused = true;
-        hudPanel.SetActive(false);
-        pausePanel.SetActive(true);
-        
-        // Select the Continue button for controller navigation.
-        if (EventSystem.current != null && continueButton != null)
+        _isPaused = true;
+
+        if (hudPanel != null)
+        {
+            hudPanel.SetActive(false);
+        }
+
+        if (pausePanel != null)
+        {
+            pausePanel.SetActive(true);
+        }
+
+        if (EventSystem.current != null && resumeButton != null)
         {
             EventSystem.current.SetSelectedGameObject(null);
-            EventSystem.current.SetSelectedGameObject(continueButton);
+            EventSystem.current.SetSelectedGameObject(resumeButton);
         }
-        
-        playerMovement.SetGameplayInputEnabled(false);
+
+        if (playerMovement != null)
+        {
+            playerMovement.enabled = false;
+        }
+
+        if (playerCombat != null)
+        {
+            playerCombat.SetPaused(true);
+        }
+
         Time.timeScale = 0f;
     }
-    
 
     public void ContinueGame()
     {
-        isPaused = false;
+        _isPaused = false;
 
-        pausePanel.SetActive(false);
-        settingsMenu.CloseAllSettingsPanels();
-        
-        hudPanel.SetActive(true);
+        if (pausePanel != null)
+        {
+            pausePanel.SetActive(false);
+        }
+
+        if (hudPanel != null)
+        {
+            hudPanel.SetActive(true);
+        }
 
         Time.timeScale = 1f;
-        playerMovement.SetGameplayInputEnabled(true);
-    }
 
+        if (playerMovement != null)
+        {
+            playerMovement.enabled = true;
+        }
+
+        if (playerCombat != null)
+        {
+            playerCombat.SetPaused(false);
+        }
+    }
 
     public void RestartGame()
     {
         Time.timeScale = 1f;
-
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
 
     public void ExitGame()
     {
         Time.timeScale = 1f;
-
         Application.Quit();
     }
-    
 }
